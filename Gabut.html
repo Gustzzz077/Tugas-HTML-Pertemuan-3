@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dropdown Test</title>
+  <style>
+    nav {
+      background: #333;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      position: relative;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 16px;
+      display: block;
+    }
+    nav ul li a:hover {
+      background: #444;
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      min-width: 160px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+    .dropdown-menu li a {
+      color: black;
+    }
+    .dropdown-menu li a:hover {
+      background: #eee;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="#">Profil Diri</a></li>
+      <li class="dropdown">
+        <a href="#" class="dropbtn">Kegiatan ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Himapsti</a></li>
+          <li><a href="#">DPM REMA</a></li>
+          <li><a href="#">BratvaCode</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#" class="dropbtn">Contact ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Email</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <script>
+    document.querySelectorAll(".dropbtn").forEach(btn => {
+      btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        let menu = this.nextElementSibling;
+        document.querySelectorAll(".dropdown-menu").forEach(m => {
+          if (m !== menu) m.style.display = "none";
+        });
+        menu.style.display = (menu.style.display === "block") ? "none" : "block";
+      });
+    });
+
+    document.addEventListener("click", function(e) {
+      if (!e.target.closest(".dropdown")) {
+        document.querySelectorAll(".dropdown-menu").forEach(m => m.style.display = "none");
+      }
+    });
+  </script>
+</body>
+</html>

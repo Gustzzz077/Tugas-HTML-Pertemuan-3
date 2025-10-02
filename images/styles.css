@@ -1,0 +1,23 @@
+.navbar-container {
+    display: flex;
+    background-color: aqua;
+    padding:10px 20px;
+    justify-content: space-between;
+}
+.nav-list ul {
+    list-style: none;
+    display: flex; 
+    gap: 20px;
+}
+.brand-logo img {
+    height: 50px;
+}
+.content {
+    display: flex;
+    margin: 0 100px;
+    gap: 50px;
+    align-items: center;
+}
+.content-image img {
+    height: 300px;
+}
